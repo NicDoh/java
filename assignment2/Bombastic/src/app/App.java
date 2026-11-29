@@ -3,14 +3,13 @@ package app;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import menu.MainMenuView;
 
 public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        Scene scene = new Scene(new MainMenuView(), 800, 580);
-        Router.init(scene);
+        AppController controller = new AppController();
+        Scene scene = new Scene(controller.getView(), 800, 580);
         stage.setTitle("Bombastic");
         stage.setScene(scene);
         stage.setResizable(false);

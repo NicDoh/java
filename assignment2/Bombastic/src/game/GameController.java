@@ -1,6 +1,6 @@
 package game;
 
-import app.Router;
+import app.AppModel;
 import arena.Arena;
 import entities.*;
 import java.util.ArrayList;
@@ -10,10 +10,16 @@ import java.util.Set;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.image.Image;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
-public class GameController extends StackPane {
+// Controller for selve spillet - håndterer game loop, spillere, bomber og eksplosioner
+public class GameController {
 
+    private final AppModel model;
+    private final Runnable goBack;
+
+    private final StackPane view = new StackPane();
     private GameView gameView;
     private Arena arena;
     private AnimationTimer gameLoop;
@@ -29,12 +35,25 @@ public class GameController extends StackPane {
     private Image speedImg;
     private Image lifeImg;
 
-    public GameController() {
+    public GameController(AppModel model, Runnable goBack) {
+        this.model  = model;
+        this.goBack = goBack;
+    }
+
+    public Region getView() { return view; }
+
+    // Starter et nyt spil - kaldes ved "Start Game" og "Play again"
+    public void restart() {
+        if (gameLoop != null) gameLoop.stop();
+        bombs.clear();
+        explosions.clear();
+        powerUps.clear();
+        view.getChildren().clear();
         setup();
     }
 
     private void setup() {
-        String arenaName = GameModel.getInstance().getArena();
+        String arenaName = model.arena.get();
         String mapResource = switch (arenaName) {
             case "Arena 2" -> "/assets/arenas/arena2.txt";
             case "Arena 3" -> "/assets/arenas/arena3.txt";
@@ -47,7 +66,7 @@ public class GameController extends StackPane {
         double canvasH = arena.getRows() * Arena.TILE_SIZE;
 
         gameView = new GameView(canvasW, canvasH);
-        getChildren().add(gameView);
+        view.getChildren().add(gameView);
 
         // Indlæs billeder til bombe, eksplosion og powerups
         bombImg      = new Image(getClass().getResourceAsStream("/assets/bombs/bomb_0.png"));
@@ -93,7 +112,7 @@ public class GameController extends StackPane {
                 case ENTER -> player2.setPlacingBomb(true);
                 case ESCAPE -> {
                     gameLoop.stop();
-                    Router.navigate(new menu.MainMenuView());
+                    goBack.run();
                 }
             }
         });
@@ -221,20 +240,14 @@ public class GameController extends StackPane {
         javafx.scene.control.Button playAgain = new javafx.scene.control.Button("Play again");
         javafx.scene.control.Button backBtn   = new javafx.scene.control.Button("Main menu");
 
-        playAgain.setOnAction(e -> {
-            getChildren().clear();
-            bombs.clear();
-            explosions.clear();
-            powerUps.clear();
-            setup();
-        });
-        backBtn.setOnAction(e -> Router.navigate(new menu.MainMenuView()));
+        playAgain.setOnAction(e -> restart());
+        backBtn.setOnAction(e -> goBack.run());
 
         // Placer knapper under teksten
         javafx.scene.layout.HBox buttons = new javafx.scene.layout.HBox(20, playAgain, backBtn);
         buttons.setAlignment(javafx.geometry.Pos.CENTER);
         buttons.setTranslateY(60);
-        getChildren().add(buttons);
+        view.getChildren().add(buttons);
     }
 
     private void startGameLoop() {
@@ -316,9 +329,10 @@ public class GameController extends StackPane {
                 // Tegn alt på canvas
                 gameView.clear();
                 arena.render(gameView.getGraphicsContext());
-                for (PowerUp pu : powerUps) pu.render(gameView.getGraphicsContext());
                 for (Bomb bomb : bombs) bomb.render(gameView.getGraphicsContext());
                 for (Explosion exp : explosions) exp.render(gameView.getGraphicsContext());
+                // Powerups renderes over eksplosioner så de altid er synlige
+                for (PowerUp pu : powerUps) pu.render(gameView.getGraphicsContext());
                 player1.render(gameView.getGraphicsContext());
                 player2.render(gameView.getGraphicsContext());
                 renderHUD(gameView.getGraphicsContext());
