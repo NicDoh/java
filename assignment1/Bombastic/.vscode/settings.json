@@ -2,7 +2,17 @@
     "java.project.sourcePaths": ["src"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "lib/**/*.jar"
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.base.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.controls.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.fxml.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.graphics.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.media.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.swing.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx.web.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/javafx-swt.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/jdk.jsobject.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/jfx.incubator.input.jar",
+        "/Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib/jfx.incubator.richtext.jar"
     ],
-    "java.debug.settings.vmArgs": "--module-path /Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib --add-modules javafx.controls,javafx.graphics"
+    "java.debug.settings.vmArgs": "--module-path /Users/nicolai/Desktop/kt/Java/javafx-sdk-27.0.1/lib --add-modules javafx.controls,javafx.graphics --enable-native-access=javafx.graphics"
 }

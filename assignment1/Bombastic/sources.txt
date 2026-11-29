@@ -1,0 +1,11 @@
+src/settings/SettingsViewBuilder.java
+src/settings/SettingsController.java
+src/app/AppController.java
+src/app/App.java
+src/app/AppModel.java
+src/app/AppViewBuilder.java
+src/chat/ChatViewBuilder.java
+src/chat/ChatController.java
+src/game/GameController.java
+src/menu/MainMenuController.java
+src/menu/MainMenuViewBuilder.java
